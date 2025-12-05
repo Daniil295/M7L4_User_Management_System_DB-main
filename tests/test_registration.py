@@ -1,6 +1,7 @@
 import pytest
 import sqlite3
 import os
+import unittest
 from registration.registration import create_db, add_user, authenticate_user, display_users
 
 @pytest.fixture(scope="module")
@@ -36,9 +37,20 @@ def test_add_new_user(setup_database, connection):
     user = cursor.fetchone()
     assert user, "Пользователь должен быть добавлен в базу данных."
 
+def test_add_user(setup_database, connection):
+    result = add_user('pon', 'testuser@example.com', 'password123')
+    assert result != False
+
+def chto_to_tam():
+    result = authenticate_user('pon', 'password123')
+    assert result
+
+def chtok_to_tam():
+    result = authenticate_user('pon', 'password123')
+    assert result == None
+
 # Возможные варианты тестов:
 """
-Тест добавления пользователя с существующим логином.
 Тест успешной аутентификации пользователя.
 Тест аутентификации несуществующего пользователя.
 Тест аутентификации пользователя с неправильным паролем.
